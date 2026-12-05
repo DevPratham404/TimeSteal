@@ -97,6 +97,10 @@ public final class ConfigManager {
         return Math.max(2, getInt("storage.mysql.pool-size", 10));
     }
 
+    public boolean mysqlUseSsl() {
+        return raw().getBoolean("storage.mysql.use-ssl", false);
+    }
+
     // ── HUD ─────────────────────────────────────────────────────────────────
 
     public boolean actionbarEnabled() {
