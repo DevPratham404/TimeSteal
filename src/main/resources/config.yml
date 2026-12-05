@@ -17,6 +17,7 @@ storage:
     username: root
     password: ""
     pool-size: 10
+    use-ssl: false
 
 hud:
   actionbar-enabled: true

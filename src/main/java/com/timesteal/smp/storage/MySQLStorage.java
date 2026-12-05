@@ -17,9 +17,11 @@ public final class MySQLStorage extends AbstractSqlStorage {
     @Override
     protected HikariConfig hikariConfig() {
         HikariConfig hikari = new HikariConfig();
+        boolean useSsl = config.mysqlUseSsl();
+        String sslParams = useSsl ? "useSSL=true" : "useSSL=false&allowPublicKeyRetrieval=true";
         String url = "jdbc:mysql://" + config.mysqlHost() + ":" + config.mysqlPort() + "/"
                 + config.mysqlDatabase()
-                + "?useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=utf8&serverTimezone=UTC";
+                + "?" + sslParams + "&characterEncoding=utf8&serverTimezone=UTC";
         hikari.setJdbcUrl(url);
         hikari.setDriverClassName("com.mysql.cj.jdbc.Driver");
         hikari.setUsername(config.mysqlUsername());
