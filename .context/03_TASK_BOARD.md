@@ -16,6 +16,14 @@ _None — all milestones complete._
 
 ## [DONE]
 
+- [x] **Repository reload + open-source license (2026-12-05)**
+  - [x] Re-cloned `git@github.com:DevPratham404/TimeSteal.git` and adopted it as the working project
+  - [x] Incorporated upstream MySQL SSL config and JUnit 5 test suite
+  - [x] Added MIT `LICENSE`
+  - [x] Added `CONTRIBUTING.md`, `CHANGELOG.md`, and GitHub Actions build workflow
+  - [x] Added README badges + license section and Maven license/SCM metadata
+  - [x] Build: `mvn clean package` → BUILD SUCCESS (tests pass)
+
 - [x] **UX polish + GitHub README (2026-12-05)**
   - [x] `/time` tip line, `/time help` clickable command list, `help` tab completion
   - [x] Join tip with clickable `/quest` and `/time`

@@ -1,5 +1,10 @@
 # ⌛ TimestealSMP
 
+[![Build](https://github.com/DevPratham404/TimeSteal/actions/workflows/build.yml/badge.svg)](https://github.com/DevPratham404/TimeSteal/actions/workflows/build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Java 21](https://img.shields.io/badge/Java-21-orange.svg)](https://adoptium.net/)
+[![Paper 1.21+](https://img.shields.io/badge/Paper-1.21%2B-blue.svg)](https://papermc.io/)
+
 **Your life is a countdown — spend it wisely, steal it from others, and bring the fallen back.**
 
 TimestealSMP is a PaperMC plugin that turns Minecraft survival into a hardcore time economy. Every player starts with a ticking life timer. PvP, deaths, and offline time all drain it. Hit zero and you are eliminated from the server — unless someone performs a ritual at the Spawn Time Beacon to revive you.
@@ -261,10 +266,12 @@ The `.context/` folder contains the full design, architecture, task board, confi
 
 ## 🤝 Contributing
 
-Issues and pull requests are welcome. Please keep changes consistent with the existing package structure, update the relevant `.context/` files, and run `mvn clean package` before opening a PR.
+Issues and pull requests are welcome. Please read [`CONTRIBUTING.md`](CONTRIBUTING.md), keep changes consistent with the existing package structure, update the relevant `.context/` files, and run `mvn clean package` before opening a PR.
 
 ---
 
 ## 📄 License
 
-No license has been chosen yet. Add a `LICENSE` file before distributing the project publicly.
+This project is licensed under the **MIT License** — see [`LICENSE`](LICENSE) for details.
+
+You are free to use, modify, and distribute the plugin, including commercially, as long as the copyright notice and license text are preserved.

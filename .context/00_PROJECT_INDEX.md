@@ -101,8 +101,12 @@ com.timesteal.smp
 ### Build & resources
 | Path | Responsibility |
 |---|---|
-| `pom.xml` | Maven build: Java 21, Paper API 1.21.11, HikariCP, SQLite JDBC, MySQL Connector/J, shade plugin. |
-| `README.md` | Public GitHub overview: features, install, commands, permissions, config, structure. |
+| `pom.xml` | Maven build: Java 21, Paper API 1.21.11, HikariCP, SQLite JDBC, MySQL Connector/J, JUnit 5, shade plugin; declares MIT license and project SCM. |
+| `README.md` | Public GitHub overview: features, install, commands, permissions, config, structure, badges. |
+| `LICENSE` | MIT license (Copyright 2026 DevPratham404). |
+| `CONTRIBUTING.md` | Contribution workflow, setup, coding guidelines, and bug-report template. |
+| `CHANGELOG.md` | Keep-a-Changelog history; tracks `v1.0.0` and unreleased changes. |
+| `.github/workflows/build.yml` | GitHub Actions CI: builds and tests on Java 21, uploads the plugin jar. |
 | `.gitignore` | Excludes build output, IDE files, logs, local server data, and local databases. |
 | `src/main/resources/plugin.yml` | Plugin metadata, commands, permissions, API version. |
 | `src/main/resources/config.yml` | All tunable gameplay/storage/HUD values. |

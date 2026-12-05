@@ -4,6 +4,26 @@ Append-only memory log. Newest entries at the top. Record decisions, versions, e
 
 ---
 
+## 2026-12-05 — Repository reload + open-source licensing
+
+### Source of truth
+- Re-cloned `git@github.com:DevPratham404/TimeSteal.git` and replaced the local
+  non-git copy with the GitHub checkout.
+- Upstream additions adopted: configurable MySQL SSL and a JUnit 5 test suite
+  (`TimeFormatterTest`, `PlayerTimeDataTest`).
+
+### Repository polish
+- Added the **MIT License** (`LICENSE`, Copyright 2026 DevPratham404).
+- Added `CONTRIBUTING.md`, `CHANGELOG.md`, and `.github/workflows/build.yml`
+  (Java 21 build + tests + artifact upload).
+- README now has build/license/Java/Paper badges and a proper license section.
+- `pom.xml` now declares the project URL, MIT license, developer, and SCM.
+
+### Build
+- `mvn clean package` → **BUILD SUCCESS** (tests pass).
+
+---
+
 ## 2026-12-05 — UX polish + GitHub README
 
 ### Player experience

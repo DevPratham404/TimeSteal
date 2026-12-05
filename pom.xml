@@ -11,6 +11,29 @@
 
     <name>TimestealSMP</name>
     <description>Hardcore time-economy SMP with PvP time stealing, rituals, and quests.</description>
+    <url>https://github.com/DevPratham404/TimeSteal</url>
+
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <id>DevPratham404</id>
+            <name>DevPratham404</name>
+            <url>https://github.com/DevPratham404</url>
+        </developer>
+    </developers>
+
+    <scm>
+        <connection>scm:git:git@github.com:DevPratham404/TimeSteal.git</connection>
+        <developerConnection>scm:git:git@github.com:DevPratham404/TimeSteal.git</developerConnection>
+        <url>https://github.com/DevPratham404/TimeSteal</url>
+    </scm>
 
     <properties>
         <java.version>21</java.version>
