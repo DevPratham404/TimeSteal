@@ -1,0 +1,53 @@
+name: TimestealSMP
+version: '1.0.0'
+main: com.timesteal.smp.TimeStealSMPPlugin
+api-version: '1.21'
+authors: [ TimestealSMP ]
+description: Hardcore time economy SMP with PvP time stealing, rituals, and quests.
+website: https://example.com/timestealsmp
+
+commands:
+  time:
+    description: View your remaining time or withdraw it into a Time Bottle.
+    usage: /time [withdraw <hours> | check <player>]
+    aliases: [ timer, tt ]
+    permission: timesteal.use
+  quest:
+    description: Open the global/personal quest GUI.
+    usage: /quest
+    permission: timesteal.quest
+  timesteal:
+    description: TimestealSMP administration.
+    usage: /timesteal admin <setbeacon|unban|settime|give|reload>
+    aliases: [ ts ]
+    permission: timesteal.admin
+
+permissions:
+  timesteal.use:
+    description: View time and use the HUD.
+    default: true
+  timesteal.withdraw:
+    description: Withdraw time into Time Bottles.
+    default: true
+  timesteal.items.use:
+    description: Use Time Bottles, Chrono-Vials, and Timestones.
+    default: true
+  timesteal.quest:
+    description: Open the quest GUI.
+    default: true
+  timesteal.beacon.use:
+    description: Offer Timestones at the Spawn Time Beacon.
+    default: true
+  timesteal.admin:
+    description: Full administrative access.
+    default: op
+  timesteal.*:
+    description: Wildcard for all TimestealSMP permissions.
+    default: op
+    children:
+      timesteal.use: true
+      timesteal.withdraw: true
+      timesteal.items.use: true
+      timesteal.quest: true
+      timesteal.beacon.use: true
+      timesteal.admin: true
