@@ -1,0 +1,82 @@
+# ─────────────────────────────────────────────────────────────
+#  TimestealSMP — gameplay, storage, HUD, items, beacon, quests
+#  All durations are seconds unless the key name says otherwise.
+# ─────────────────────────────────────────────────────────────
+
+starting-time-seconds: 86400          # 24h for every new player
+save-interval-seconds: 300            # batch DB save every 5 minutes
+offline-drain-multiplier: 0.25        # offline players lose time at 25% speed
+offline-drain-max-hours: 168          # cap elapsed offline time at 7 days
+
+storage:
+  type: sqlite                        # sqlite | mysql
+  mysql:
+    host: localhost
+    port: 3306
+    database: timesteal
+    username: root
+    password: ""
+    pool-size: 10
+    use-ssl: false
+
+hud:
+  actionbar-enabled: true
+  nametag-enabled: true
+  flash-under-seconds: 7200           # < 2h = flashing red
+  yellow-under-seconds: 43200         # <= 12h = yellow, above = green
+
+combat:
+  tag-seconds: 30
+  steal-percent: 0.20                 # 20% of victim's remaining time
+  min-steal-seconds: 3600             # 1h floor
+  max-steal-seconds: 21600            # 6h ceiling
+  anti-farm-hours: 2
+
+death:
+  environment-penalty-seconds: 7200   # 2h burned on non-PvP death
+
+elimination:
+  lightning-effect: true
+  global-sound: true
+
+items:
+  time-bottle:
+    min-withdraw-hours: 1
+    min-remaining-seconds: 3600       # must retain at least 1h after withdrawing
+    glow: false
+  chrono-vial:
+    transfer-seconds: 7200            # 2h per use
+    glow: true
+  timestone:
+    glow: true
+    withdraw-seconds: 21600           # 6h per Timestone withdrawn
+  timestone-shard:
+    glow: true
+
+beacon:
+  world: ""                            # set with /timesteal admin setbeacon
+  x: 0
+  y: 0
+  z: 0
+  ritual-seconds: 15
+  radius: 10.0
+  warn-radius: 100.0
+  self-boost-seconds: 21600            # +6h
+  revive-time-seconds: 21600           # revived player starts at 6h
+  particle-interval-ticks: 5
+  idle-particles: true                 # subtle aura while no ritual is running
+
+quests:
+  global:
+    enabled: true
+    interval-minutes: 60
+    reward: timestone
+  personal:
+    enabled: true
+    interval-minutes: 240
+    reward-shard: true
+    reward-seconds: 3600               # +1h
+    check-interval-seconds: 60
+
+messages:
+  prefix: "<gradient:#00d4ff:#7b2ff7><bold>⌛ Timesteal</bold></gradient> <dark_gray>»</dark_gray> "

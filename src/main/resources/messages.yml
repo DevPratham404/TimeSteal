@@ -1,0 +1,192 @@
+# ─────────────────────────────────────────────────────────────
+#  TimestealSMP — MiniMessage messages
+#  {placeholders} are replaced as unparsed text (safe from tag injection).
+# ─────────────────────────────────────────────────────────────
+
+prefix: "<gradient:#00d4ff:#7b2ff7><bold>⌛ Timesteal</bold></gradient> <dark_gray>»</dark_gray> "
+
+general:
+  no-permission: "<red>You don't have permission to do that."
+  player-only: "<red>Only players can use this command."
+  unknown-player: "<red>Unknown player: <white>{player}</white>."
+  invalid-number: "<red>Invalid number: <white>{input}</white>."
+  unknown-world: "<red>Unknown world: <white>{world}</white>."
+  reloaded: "<green>Configuration and messages reloaded."
+  player-not-found-db: "<red>No data found for <white>{player}</white>."
+
+time:
+  balance: "<gray>You have <white>{time}</white> remaining."
+  other-balance: "<gray>{player} has <white>{time}</white> remaining."
+  help: "<gray>Usage: <white>/time</white>, <white>/time withdraw <hours|stone></white>, <white>/time transfer <player> <hours></white>"
+  help-lines:
+    - "<gradient:#00d4ff:#7b2ff7><bold>⌛ Timesteal Commands</bold></gradient>"
+    - "<gray>• <click:run_command:'/time'><white><u>/time</u></white></click> <dark_gray>— check your remaining time"
+    - "<gray>• <click:suggest_command:'/time withdraw '><white><u>/time withdraw <hours></u></white></click> <dark_gray>— bottle time for later"
+    - "<gray>• <click:suggest_command:'/time withdraw stone '><white><u>/time withdraw stone [amount]</u></white></click> <dark_gray>— withdraw time as Timestones"
+    - "<gray>• <click:suggest_command:'/time transfer '><white><u>/time transfer <player> <hours></u></white></click> <dark_gray>— send time to another player"
+    - "<gray>• <click:run_command:'/quest'><white><u>/quest</u></white></click> <dark_gray>— view global & personal quests"
+    - "<gray>• <white>Right-click a Timestone</white> at the Spawn Beacon to start a ritual"
+  tip: "<dark_gray>Tip: <click:run_command:'/quest'><aqua><u>/quest</u></aqua></click> for contracts and <click:run_command:'/time'><aqua><u>/time</u></aqua></click> for your timer."
+  check-usage: "<gray>Usage: <white>/time check <player></white>"
+  withdrew: "<green>Withdrew <white>{time}</white> into a Time Bottle."
+  withdrew-stone: "<green>Withdrew <white>{time}</white> into <white>{amount}x Timestone</white>."
+  withdraw-stone-too-much: "<red>Not enough time. Each Timestone costs <white>{cost}</white> (max <white>{max}</white>)."
+  withdraw-min: "<red>You must withdraw at least <white>{hours}h</white>."
+  withdraw-too-much: "<red>Not enough time. You can withdraw at most <white>{max}h</white>."
+  withdraw-reserve: "<red>You must keep at least <white>{time}</white> after withdrawing."
+  transfer-usage: "<gray>Usage: <white>/time transfer <player> <hours></white>"
+  transfer-offline: "<red>Player <white>{player}</white> must be online to receive time."
+  transfer-self: "<red>You cannot transfer time to yourself."
+  transfer-min: "<red>You must transfer at least <white>1h</white>."
+  transfer-insufficient: "<red>Not enough time. You can transfer at most <white>{max}h</white>."
+  transfer-reserve: "<red>You must keep at least <white>{time}</white> after transferring."
+  transfer-sent: "<green>Transferred <white>{time}</white> to <white>{player}</white>."
+  transfer-received: "<green><white>{player}</white> transferred <white>{time}</white> to you."
+  inventory-full: "<yellow>Your inventory is full — the item was dropped at your feet."
+  bottle-used: "<green>Opened a Time Bottle: <white>+{time}</white>."
+  bottle-invalid: "<red>That Time Bottle is empty or invalid."
+  vial-used: "<green>Transferred <white>{time}</white> to <white>{player}</white>."
+  vial-received: "<green>{player} gave you <white>{time}</white>."
+  vial-self: "<red>You can't use a Chrono-Vial on yourself."
+  vial-insufficient: "<red>You need more than <white>{time}</white> to use this vial."
+  vial-need-player: "<yellow>Right-click another player with the Chrono-Vial to transfer time."
+
+hud:
+  actionbar: "<gray>⏳ {color}{time}"
+  nametag: "<gray>{time}"
+
+join:
+  tip: "<dark_gray>Tip: <click:run_command:'/quest'><aqua><u>/quest</u></aqua></click> for contracts · <click:run_command:'/time'><aqua><u>/time</u></aqua></click> for your timer."
+
+combat:
+  tagged: "<red>⚔ Combat tagged for {seconds}s — logging out will kill you!"
+  tag-ended: "<green>Combat tag expired."
+  steal: "<green>⚔ You stole <white>{time}</white> from <white>{victim}</white>."
+  stolen-from: "<red>☠ <white>{killer}</white> stole <white>{time}</white> from you."
+  no-steal-cooldown: "<gray>Anti-farm: no time stolen from {victim} (2h cooldown)."
+  no-steal-zero: "<gray>No time stolen from {victim} — their timer was already empty."
+  combat-logout: "<red>☠ {player} combat-logged and dropped their time!"
+  killer-offline: "<gray>Your victim's time could not be transferred (you are offline)."
+
+death:
+  environment: "<red>☠ You died and burned <white>{time}</white> into the void."
+  pvp-killed: "<red>☠ You were killed by <white>{killer}</white>."
+  eliminated-broadcast: "<dark_red><bold>☠ ELIMINATED</bold></dark_red> <gray>» <white>{player}</white> ran out of time ({cause})."
+  eliminated-kick: "<dark_red><bold>YOU RAN OUT OF TIME</bold></dark_red>\n\n<gray>Your life has ended.\n<gray>The hardcore ban is permanent unless you are revived at the Spawn Time Beacon.\n\n<dark_gray>Cause: {cause}"
+  banned-kick: "<dark_red><bold>TIME BANNED</bold></dark_red>\n\n<gray>You have no time left.\n<gray>Ask the server owner about a Revive Ritual.\n\n<dark_gray>Reason: {reason}"
+
+beacon:
+  not-set: "<red>The Spawn Time Beacon has not been set. Ask an admin."
+  invalid-block: "<red>The configured beacon block no longer exists."
+  need-timestone: "<red>You need a Timestone to offer."
+  need-three: "<red>You need <white>3 Timestones</white> to start a revive ritual."
+  ritual-active: "<red>You are already channelling a ritual."
+  ritual-title-self: "<gradient:#ffd700:#ffb347><bold>TIME RITUAL</bold></gradient>"
+  ritual-title-revive: "<gradient:#aa5fff:#ffaaeb><bold>REVIVE RITUAL</bold></gradient>"
+  ritual-subtitle: "<gray>Stay within <white>{radius}</white> blocks <dark_gray>•</dark_gray> <white>{seconds}s</white>"
+  ritual-complete-title-self: "<green><bold>RITUAL COMPLETE</bold></green>"
+  ritual-complete-title-revive: "<light_purple><bold>REVIVED</bold></light_purple>"
+  ritual-complete-subtitle-self: "<gray>+<white>{time}</white> added to your timer"
+  ritual-complete-subtitle-revive: "<white>{player}</white> <gray>is back with <white>{time}</white>"
+  ritual-start-self: "<green>Ritual started! Stay within <white>{radius}</white> blocks for <white>{seconds}s</white>."
+  ritual-start-revive: "<green>Revive ritual started for <white>{player}</white>! Stay close for <white>{seconds}s</white>."
+  ritual-progress: "<gradient:#00d4ff:#7b2ff7>Ritual</gradient> <gray>{bar} <white>{percent}%</white> <dark_gray>({seconds}s)"
+  ritual-warning: "<gold>⚡ A time ritual is being performed nearby. Defend or disrupt it!"
+  ritual-cancelled-move: "<red>Ritual cancelled — you left the ritual ring."
+  ritual-cancelled-damage: "<red>Ritual cancelled — you took damage."
+  ritual-cancelled-death: "<red>Ritual cancelled — you died."
+  ritual-cancelled-missing: "<red>Ritual cancelled — you no longer hold the required Timestones."
+  ritual-cancelled-block: "<red>Ritual cancelled — the beacon is no longer valid."
+  ritual-complete-self: "<green>✦ Ritual complete! <white>+{time}</white> added to your timer."
+  ritual-complete-revive: "<green>✦ <white>{player}</white> has been revived with <white>{time}</white>."
+  ritual-broadcast-self: "<light_purple>✦ <white>{player}</white> completed a time ritual at the beacon."
+  ritual-broadcast-revive: "<light_purple>✦ <white>{player}</white> revived <white>{target}</white> at the beacon!"
+  revive-title: "<dark_red><bold>Select a player to revive</bold></dark_red>"
+  revive-empty: "<gray>No banned players to revive."
+  revive-head-lore:
+    - "<gray>Banned: <white>{date}</white>"
+    - "<gray>Reason: <white>{reason}</white>"
+    - ""
+    - "<yellow>Click to start a 15s revive ritual"
+  revive-unavailable: "<red>That player is no longer banned."
+  revive-click-hint: "<gray>Right-click the beacon with a Timestone, or sneak-right-click with 3 to revive."
+
+quests:
+  global-started: "<gradient:#00d4ff:#7b2ff7><bold>GLOBAL QUEST</bold></gradient> <gray>» <white>{name}</white>\n<gray>{description}\n<yellow>First to complete wins <white>1 Timestone</white>!"
+  global-completed: "<gradient:#ffd700:#ff8c00><bold>QUEST COMPLETE</bold></gradient> <gray>» <white>{player}</white> won <white>{name}</white> and a <white>Timestone</white>!"
+  global-ended: "<gray>The global quest <white>{name}</white> ended without a winner."
+  personal-assigned: "<gradient:#00d4ff:#7b2ff7><bold>NEW CONTRACT</bold></gradient> <gray>» <white>{name}</white>\n<gray>{description} <dark_gray>({minutes}m)"
+  personal-completed: "<green>✦ Contract complete: <white>{name}</white>! <gray>Reward: <white>1 Timestone Shard</white> + <white>1h</white>."
+  personal-expired: "<gray>Your contract <white>{name}</white> expired. A new one will be assigned."
+  progress: "<gray>{name}: <white>{progress}/{target}</white> <dark_gray>{bar}"
+  none: "<gray>No active quest."
+
+gui:
+  quest-title: "<dark_gray>Timesteal <gray>» <white>Quests"
+  global-item: "<gradient:#00d4ff:#7b2ff7><bold>Global Quest</bold></gradient>"
+  personal-item: "<gradient:#ffd700:#ff8c00><bold>Personal Contract</bold></gradient>"
+  your-time: "<aqua><bold>Your Time</bold></aqua>"
+  refresh: "<green><bold>Refresh"
+  refresh-lore: "<gray>Click to refresh the quest display."
+  close: "<red><bold>Close"
+  close-lore: "<gray>Click to close this menu."
+  time-left: "<gray>Time left: <white>{time}</white>"
+  reward-global: "<gray>Reward: <white>1 Timestone</white>"
+  reward-personal: "<gray>Reward: <white>1 Timestone Shard</white> + <white>1h</white>"
+  inactive: "<dark_gray>No active quest."
+  progress-line: "<gray>Progress: <white>{progress}/{target}</white>"
+  bar: "<white>{bar}"
+  first-wins: "<yellow>First player to finish wins!"
+
+admin:
+  setbeacon: "<green>Spawn Time Beacon set at <white>{x}, {y}, {z}</white> in <white>{world}</white>."
+  setbeacon-look: "<red>Look at a Beacon block within 10 blocks, or provide coordinates."
+  setbeacon-invalid: "<red>That block is not a Beacon."
+  unban: "<green>Unbanned <white>{player}</white> and set their time to <white>{time}</white>."
+  settime: "<green>Set <white>{player}</white>'s time to <white>{time}</white>."
+  give: "<green>Gave <white>{amount}x {item}</white> to <white>{player}</white>."
+  unknown-item: "<red>Unknown item. Use: time_bottle, chrono_vial, timestone, timestone_shard."
+  usage: "<gray>/timesteal admin <setbeacon|unban|settime|give|reload>"
+  help:
+    - "<gradient:#00d4ff:#7b2ff7><bold>TimestealSMP Admin</bold></gradient>"
+    - "<gray>/timesteal admin setbeacon [world x y z]"
+    - "<gray>/timesteal admin unban <player>"
+    - "<gray>/timesteal admin settime <player> <hours>"
+    - "<gray>/timesteal admin give <player> <item> [amount]"
+    - "<gray>/timesteal admin reload"
+  not-online: "<red>{player} must be online for that action."
+  time-set: "<green>Time updated."
+
+items:
+  time-bottle:
+    name: "<aqua><bold>Time Bottle</bold></aqua> <dark_gray>[{time}]</dark_gray>"
+    lore:
+      - "<gray>A bottled piece of a life."
+      - "<gray>Stored: <white>{time}</white>"
+      - ""
+      - "<aqua>Right-click to add the time back."
+  chrono-vial:
+    name: "<light_purple><bold>Chrono-Vial</bold></light_purple>"
+    lore:
+      - "<gray>A vial humming with borrowed moments."
+      - "<gray>Transfers <white>{time}</white> of your time."
+      - ""
+      - "<light_purple>Right-click another player."
+  timestone:
+    name: "<gold><bold>Timestone</bold></gold>"
+    lore:
+      - "<gray>A shard of crystallised time."
+      - ""
+      - "<gold>Offer at the Spawn Time Beacon:"
+      - "<gray>1 Timestone <dark_gray>→</dark_gray> <green>+{time}</green>"
+      - "<gray>3 Timestones (sneak) <dark_gray>→</dark_gray> <light_purple>Revive a banned player"
+  timestone-shard:
+    name: "<light_purple><bold>Timestone Shard</bold></light_purple>"
+    lore:
+      - "<gray>A fragment of a Timestone."
+      - ""
+      - "<gray>Combine <white>3</white> shards to craft a Timestone."
+      - "<light_purple>Reward from personal contracts."
+  guard:
+    blocked: "<red>Custom time items cannot be modified here."
+  lore-uid: "<dark_gray>UID: {uid}"

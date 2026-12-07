@@ -1,0 +1,34 @@
+# Build output
+target/
+build/
+out/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs / local server data
+*.log
+logs/
+plugins/
+server/
+world*/
+run/
+
+# Local databases
+*.db
+*.db-journal
+*.sqlite
+
+# Maven wrapper downloads (keep the wrapper scripts themselves)
+.mvn/wrapper/maven-wrapper.jar
